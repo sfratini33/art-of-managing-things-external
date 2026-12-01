@@ -441,6 +441,8 @@ class StockValuationApp:
                     raise ValueError("Enter D0, r, and P to solve for g.")
                 if p <= 0:
                     raise ValueError("P must be positive.")
+                if p + d0 <= 0:
+                    raise ValueError("P + D0 must be positive.")
                 g_implied = (p * r - d0) / (p + d0)
                 d1_check = d1_from_d0(d0, g_implied)
                 lines += [
@@ -457,6 +459,8 @@ class StockValuationApp:
                 if spread <= 0:
                     raise ValueError("Requires r > g.")
                 d1 = p * spread
+                if g <= -1:
+                    raise ValueError("g must be greater than -100%.")
                 d0_sol = d1 / (1.0 + g)
                 lines += [
                     f"Given:  r = {pct(r)},  g = {pct(g)},  P = {money(p)}",
@@ -545,6 +549,10 @@ class StockValuationApp:
             elif target == "Growth rate g":
                 if e0 is None or r is None or p is None:
                     raise ValueError("Enter E0, r, and P.")
+                if p <= 0:
+                    raise ValueError("P must be positive.")
+                if p + e0 <= 0:
+                    raise ValueError("P + E0 must be positive.")
                 g_implied = (p * r - e0) / (p + e0)
                 e1 = e1_from_e0(e0, g_implied)
                 lines += [
@@ -559,6 +567,8 @@ class StockValuationApp:
                 if spread <= 0:
                     raise ValueError("Requires r > g.")
                 e1 = p * spread
+                if g <= -1:
+                    raise ValueError("g must be greater than -100%.")
                 e0_sol = e1 / (1.0 + g)
                 lines += [
                     f"From P = E1/(r - g):  E1 = {money(e1)}",
